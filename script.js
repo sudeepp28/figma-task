@@ -106,3 +106,115 @@ function filterProducts(maxPrice,btn) {
 
 renderProducts(products);
 
+
+
+
+const testimonials = [
+  {
+    name: "Meena K",
+    rating: "★★★★★",
+    title: "Excellent craftsmanship",
+    description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, aperiam possimus et voluptatem sit recusandae quam mollitia autem. Laboriosam dolor saepe cum quis nulla commodi assumenda in! Cupiditate vel, tempore eos illum excepturi voluptate. Ab odio debitis repellendus error voluptatem fugit mollitia ad, quam similique, vitae eius quod dolor nesciunt?",
+    userImg: "images/Ellipse 79.png",
+    productImg: "images/p1.jpg"
+  },
+  {
+    name: "Rahul S",
+    rating: "★★★★★",
+    title: "Premium quality",
+    description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, aperiam possimus et voluptatem sit recusandae quam mollitia autem. Laboriosam dolor saepe cum quis nulla commodi assumenda in! Cupiditate vel, tempore eos illum excepturi voluptate. Ab odio debitis repellendus error voluptatem fugit mollitia ad, quam similique, vitae eius quod dolor nesciunt?",
+    userImg: "images/Ellipse 79.png",
+    productImg: "images/p1.jpg"
+  },
+  {
+    name: "Anita R",
+    rating: "★★★★★",
+    title: "Worth every rupee",
+    description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, aperiam possimus et voluptatem sit recusandae quam mollitia autem. Laboriosam dolor saepe cum quis nulla commodi assumenda in! Cupiditate vel, tempore eos illum excepturi voluptate. Ab odio debitis repellendus error voluptatem fugit mollitia ad, quam similique, vitae eius quod dolor nesciunt?",
+    userImg: "images/Ellipse 79.png",
+    productImg: "images/p1.jpg"
+  },
+  {
+    name: "Vikram P",
+    rating: "★★★★★",
+    title: "Highly recommended",
+    description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, aperiam possimus et voluptatem sit recusandae quam mollitia autem. Laboriosam dolor saepe cum quis nulla commodi assumenda in! Cupiditate vel, tempore eos illum excepturi voluptate. Ab odio debitis repellendus error voluptatem fugit mollitia ad, quam similique, vitae eius quod dolor nesciunt?",
+    userImg: "images/Ellipse 79.png",
+    productImg: "images/p1.jpg"
+  }
+];
+
+const card = document.querySelector(".testimonial-card");
+const dottsContainer = document.getElementById("dotts");
+
+const userImg = document.getElementById("userImg");
+const productImg = document.getElementById("productImg");
+const userName = document.getElementById("userName");
+const rating = document.getElementById("rating");
+const title = document.getElementById("title");
+const description = document.getElementById("description");
+
+let currentIndex = 0;
+let startX = 0;
+
+
+testimonials.forEach((_, i) => {
+  const dott = document.createElement("span");
+  dott.className = "dott" + (i === 0 ? " active" : "");
+  dott.addEventListener("click", () => changeSlide(i));
+  dottsContainer.appendChild(dott);
+});
+
+const dotts = document.querySelectorAll(".dott");
+
+
+function renderData(index) {
+  const t = testimonials[index];
+  userImg.src = t.userImg;
+  productImg.src = t.productImg;
+  userName.textContent = t.name;
+  rating.textContent = t.rating;
+  title.textContent = t.title;
+  description.textContent = t.description;
+}
+
+
+function changeSlide(newIndex) {
+  if (newIndex === currentIndex) return;
+
+  const direction = newIndex > currentIndex ? "slide-left" : "slide-right";
+
+  card.classList.remove("active");
+  card.classList.add(direction);
+
+  setTimeout(() => {
+    renderData(newIndex);
+    card.classList.remove("slide-left", "slide-right");
+    card.classList.add("active");
+
+    dotts[currentIndex].classList.remove("active");
+    dotts[newIndex].classList.add("active");
+
+    currentIndex = newIndex;
+  }, 300);
+}
+
+
+document.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchend", e => {
+  const diff = startX - e.changedTouches[0].clientX;
+
+  if (diff > 50 && currentIndex < testimonials.length - 1) {
+    changeSlide(currentIndex + 1);
+  } else if (diff < -50 && currentIndex > 0) {
+    changeSlide(currentIndex - 1);
+  }
+});
+
+
+
+
+renderData(0);

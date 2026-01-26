@@ -320,19 +320,115 @@
     </div>
   </div>
 </section>
-
+<div class="head" style="display: flex; align-items: center; justify-content: center; font-family: Manrope; flex-direction: column; margin-bottom: 10px; ">
+<h2 style="font-size: 16px; font-weight: 300;"><span style="color: #0b4f3c;">-</span>Healthy Gift <span style="color: #0b4f3c;">-</span></h2>
+<h1 style="color: #0b4f3c; font-size: 22px; font-weight: 700;">For Every Kitchen</h1>
+</div>
 <div class="filter-buttons">
-  <button class="active" onclick="filterProducts(999, this)"><i class="fa-solid fa-bag-shopping" ></i> Under ₹999</button>
+    <button class="active" onclick="filterProducts(undefined, this)"><i class="fa-solid fa-bag-shopping" ></i> All</button>
+  <button  onclick="filterProducts(999, this)"><i class="fa-solid fa-bag-shopping" ></i> Under ₹999</button>
   <button onclick="filterProducts(1999, this)"> <i class="fa-solid fa-bag-shopping" ></i> Under ₹1999</button>
   <button onclick="filterProducts(2999, this)"><i class="fa-solid fa-bag-shopping" ></i> Under ₹2999</button>
-  <button onclick="filterProducts(undefined, this)"><i class="fa-solid fa-bag-shopping" ></i> All</button>
+
 </div>
 
 <div id="products-container" class="products-row"></div>
 
 
 
+<section class="awards-section">
+  <h2 class="awards-title">Awards & Accolades</h2>
 
+  <div class="awards-container">
+    <div class="awards-track">
+      
+      <!-- Award item -->
+      <div class="award-item">
+        <img src="images/award1.png" alt="Award">
+        <p>500 Challenger Brands<br>2022</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award2.png" alt="Award">
+        <p>Startup of the Year<br>TiE Chennai</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award3.png" alt="Award">
+        <p>Best Kitchen Brand<br>2021</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award4.png" alt="Award">
+        <p>Design Excellence<br>Award</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award5.png" alt="Award">
+        <p>Consumer Choice<br>Award</p>
+      </div>
+
+      
+       <div class="award-item">
+        <img src="images/award1.png" alt="Award">
+        <p>500 Challenger Brands<br>2022</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award2.png" alt="Award">
+        <p>Startup of the Year<br>TiE Chennai</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award3.png" alt="Award">
+        <p>Best Kitchen Brand<br>2021</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award4.png" alt="Award">
+        <p>Design Excellence<br>Award</p>
+      </div>
+
+      <div class="award-item">
+        <img src="images/award5.png" alt="Award">
+        <p>Consumer Choice<br>Award</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<div class="testimonial-con">
+
+  <div class="testimonial-card active">
+    <p class="quotes">“</p>
+
+    <div class="profile">
+      <img id="userImg" />
+      <div class="name">
+        <h2 id="userName"></h2>
+        <p id="rating"></p>
+      </div>
+    </div>
+
+    <div class="product-img">
+      <img id="productImg" style="width: 110px; border-radius: 20px;"/>
+    </div>
+
+    <div class="text">
+      <h5 id="title"></h5>
+      <p id="description"></p>
+    </div>
+  </div>
+
+  <!-- Dot navigation -->
+  <div class="dotts-container" id="dotts"></div>
+ 
+</div>
+
+ 
+</div>
 
 
 
