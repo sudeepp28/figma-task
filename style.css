@@ -749,11 +749,24 @@ body {
   overflow: visible;
   transition: transform 0.45s ease, opacity 0.45s ease;
 }
+.product-img img{
+  width: 110px; border-radius: 20px;
+}
 @media (Max-width:768px) {
 .testimonial-card{
   width:350px
 }
 
+}
+@media (Max-width:416px){
+  .testimonial-card{
+    width: 280px;
+  }
+  .product-img{
+    width: 100px;
+    height: 100px;
+    right: 7px;
+  }
 }
 
 .testimonial-card.slide-left {
