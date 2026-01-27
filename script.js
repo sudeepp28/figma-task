@@ -265,7 +265,7 @@ faqs.forEach((item, index) => {
     </div>
   `;
 
-  faq.querySelector(".faq-question").addEventListener("click", () => {
+  faq.querySelector(".faq-toggle").addEventListener("click", () => {
     document.querySelectorAll(".faq-item").forEach(el => {
       if (el !== faq) el.classList.remove("active");
     });

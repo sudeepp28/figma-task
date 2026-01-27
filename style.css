@@ -705,7 +705,7 @@ body {
   font-weight: 300;
 }
 .testimonial-head h3 span{
- font-size: 20px;
+ font-size: 25px;
   text-align: center;
   color: #0b4f3c;
   font-family: Manrope;
@@ -760,13 +760,9 @@ body {
 }
 @media (Max-width:416px){
   .testimonial-card{
-    width: 280px;
+    width: 300px;
   }
-  .product-img{
-    width: 100px;
-    height: 100px;
-    right: 7px;
-  }
+ 
 }
 
 .testimonial-card.slide-left {
@@ -977,4 +973,39 @@ body {
 
 .faq-item.active .faq-toggle {
   transform: rotate(180deg);
+}
+.Da-Section{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-bottom: 5px;
+}
+.Da-Section h1{
+  font-size: 25px;
+  font-weight: 700;
+  font-family: Manrope;
+
+}
+.Da-Section .stores {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 16px;
+}
+.stores img{
+  width: 150px;
+  height: 60px;
+  /* background: #555; */
+}
+
+@media (max-width:768px) {
+  .Da-Section h1{
+    font-size: 16px;
+  }
+  .stores img{
+    width: 98px;
+    height: 30px;
+  }
 }
