@@ -274,3 +274,10 @@ faqs.forEach((item, index) => {
 
   faqContainer.appendChild(faq);
 });
+
+const date =new Date()
+const year=date.getFullYear()
+
+const footer=document.querySelector(".footer")
+
+footer.innerHTML=`<p>Copyright © ${year} Good Roots Kitchenware Private Limited | All Rights Reserved</p>`

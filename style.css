@@ -1009,3 +1009,12 @@ body {
     height: 30px;
   }
 }
+.footer{
+  margin-top: 5px;
+}
+.footer p{
+  text-align: center;
+  font-size: 15px;
+  font-weight: 300;
+  font-family: Manrope;
+}
