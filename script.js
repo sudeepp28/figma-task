@@ -218,3 +218,59 @@ document.addEventListener("touchend", e => {
 
 
 renderData(0);
+const faqs = [
+  {
+    question: "The Indus Valley Cookware – The Best Cooking Utensils For Health",
+    answer: "Indus Valley cookware is made using traditional and toxin-free materials that preserve nutrients and enhance taste."
+  },
+  {
+    question: "Wondering Which Cooking Utensil Material Is Best For Health?",
+    answer: "Cast iron, stainless steel, and clay cookware are considered safest for daily cooking."
+  },
+  {
+    question: "Which is The Best Cookware for Health!",
+    answer: "Cast iron cookware is widely recommended due to its durability and natural iron infusion."
+  },
+  {
+    question: "9 Types of Cast Iron Utensils",
+    answer: "Skillet, kadai, tawa, grill pan, dosa tawa, saucepan, dutch oven, wok, and roaster."
+  },
+  {
+    question: "Iron Cookware",
+    answer: "Iron cookware improves hemoglobin levels and ensures even heat distribution."
+  },
+  {
+    question: "Stainless Steel Cookware",
+    answer: "High-quality stainless steel is non-reactive and perfect for everyday use."
+  },
+  {
+    question: "Premium Stainless Steel Pressure Cooker",
+    answer: "Designed for safety, faster cooking, and long-lasting performance."
+  }
+];
+
+const faqContainer = document.getElementById("faqContainer");
+
+faqs.forEach((item, index) => {
+  const faq = document.createElement("div");
+  faq.className = "faq-item";
+
+  faq.innerHTML = `
+    <div class="faq-question">
+      <p>${item.question}</p>
+      <div class="faq-toggle"><img src="images/Group 104.png"/></div>
+    </div>
+    <div class="faq-answer">
+      ${item.answer}
+    </div>
+  `;
+
+  faq.querySelector(".faq-question").addEventListener("click", () => {
+    document.querySelectorAll(".faq-item").forEach(el => {
+      if (el !== faq) el.classList.remove("active");
+    });
+    faq.classList.toggle("active");
+  });
+
+  faqContainer.appendChild(faq);
+});
